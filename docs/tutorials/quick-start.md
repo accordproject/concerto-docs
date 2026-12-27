@@ -99,7 +99,7 @@ Modify `person.json` to remove the `dob` property and save the file:
 ```base
 {
   "$class": "test@1.0.0.Person",
-  "email": "resource1",
+  "email": "resource1"
 }
 ```
 

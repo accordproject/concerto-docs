@@ -259,7 +259,7 @@ Options:
 
 ### Example
 ```console
-concerto infer --namespace com.example.restapi --format openapi --input example.swagger.json --output example.cto 
+concerto infer --namespace com.example.restapi@1.0.0 --format openapi --input example.swagger.json --output example.cto 
 ```
 
 ## concerto generate

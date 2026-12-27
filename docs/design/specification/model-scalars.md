@@ -15,7 +15,7 @@ Example:
 
 ```js
 namespace org.acme.hr@1.0.0
-scalar SSN extends String default="000-00-0000" regex=/\d{3}-\d{2}-\{4}+/
+scalar SSN extends String default="000-00-0000" regex=/^\d{3}-\d{2}-\d{4}$/
 
 concept Person identified by ssn {
     o SSN ssn
