@@ -13,7 +13,7 @@ The `VocabularyManager` class manages access to a set of Vocabulary files, and i
 ### Example Model
 
 ```
-namespace org.acme
+namespace org.acme@1.0.0
 
 enum Color {
     o RED
@@ -37,7 +37,7 @@ asset Truck extends Vehicle {
 
 ``` yaml
 locale: en
-namespace: org.acme
+namespace: org.acme@1.0.0
 declarations:
   - Color: A color
   - Vehicle: A road vehicle
@@ -53,7 +53,7 @@ declarations:
 
 ``` yaml
 locale: en-gb
-namespace: org.acme
+namespace: org.acme@1.0.0
 declarations:
   - Truck: A lorry (a vehicle capable of carrying cargo)
   - Color: A colour
@@ -64,7 +64,7 @@ declarations:
 
 ```yaml
 locale: fr
-namespace: org.acme
+namespace: org.acme@1.0.0
 declarations:
   - Vehicle: Véhicule
     properties:
@@ -75,7 +75,7 @@ declarations:
 
 ```yaml
 locale: zh-cn
-namespace: org.acme
+namespace: org.acme@1.0.0
 declarations:
   - Color: 颜色
     properties:
@@ -132,12 +132,12 @@ a declaration or property within a namespace:
 
 
 ```
-const term = vocabularyManager.getTerm('org.acme', 'en-gb', 'Color');
+const term = vocabularyManager.getTerm('org.acme@1.0.0', 'en-gb', 'Color');
 // term.should.equal('A colour');
 ```
 
 ```
-const term = vocabularyManager.getTerm('org.acme', 'en-gb', 'Vehicle', 'vin');
+const term = vocabularyManager.getTerm('org.acme@1.0.0', 'en-gb', 'Vehicle', 'vin');
 // term.should.equal('Vehicle Identification Number');
 ```
 
@@ -150,8 +150,8 @@ based on the type hierarchy defined by a `ModelManager`. In the example below, t
 ```
 modelManager = new ModelManager();
 const model = fs.readFileSync('./test/org.acme.cto', 'utf-8');
-modelManager.addModelFile(model);
-const term = vocabularyManager.resolveTerm(modelManager, 'org.acme', 'en-gb', 'Truck', 'vin');
+modelManager.addCTOModel(model);
+const term = vocabularyManager.resolveTerm(modelManager, 'org.acme@1.0.0', 'en-gb', 'Truck', 'vin');
 // term.should.equal('Vehicle Identification Number');
 ```
 
@@ -165,17 +165,15 @@ The return value from `validate` is an object containing information for the mis
 
 ```
 const result = vocabularyManager.validate(modelManager);
-// result.missingVocabularies.length.should.equal(1);
-// result.missingVocabularies[0].should.equal('org.accordproject');
-// result.additionalVocabularies.length.should.equal(1);
-// result.additionalVocabularies[0].getNamespace().should.equal('com.example');
-// result.vocabularies['org.acme/en'].additionalTerms.should.have.members(['Vehicle.model']);
-// result.vocabularies['org.acme/en'].missingTerms.should.have.members(['Color.RED', 'Color.BLUE', 'Color.GREEN', 'Vehicle.color']);
-// result.vocabularies['org.acme/en-gb'].additionalTerms.should.have.members(['Milkfloat']);
-// result.vocabularies['org.acme/fr'].missingTerms.should.have.members(['Color', 'Vehicle.color', 'Truck']);
-// result.vocabularies['org.acme/fr'].additionalTerms.should.have.members([]);
-// result.vocabularies['org.acme/zh-cn'].missingTerms.should.have.members(['Truck']);
-// result.vocabularies['org.acme/zh-cn'].additionalTerms.should.have.members([]);
+// result.missingVocabularies.length.should.equal(0);
+// result.additionalVocabularies.length.should.equal(0);
+// result.vocabularies['org.acme@1.0.0/en'].additionalTerms.should.have.members(['Vehicle.model']);
+// result.vocabularies['org.acme@1.0.0/en'].missingTerms.should.have.members(['Color.RED', 'Color.BLUE', 'Color.GREEN', 'Vehicle.color', 'namespace']);
+// result.vocabularies['org.acme@1.0.0/en-gb'].additionalTerms.should.have.members(['Milkfloat']);
+// result.vocabularies['org.acme@1.0.0/fr'].missingTerms.should.have.members(['Color', 'Vehicle.color', 'Truck', 'namespace']);
+// result.vocabularies['org.acme@1.0.0/fr'].additionalTerms.should.have.members([]);
+// result.vocabularies['org.acme@1.0.0/zh-cn'].missingTerms.should.have.members(['Truck', 'namespace']);
+// result.vocabularies['org.acme@1.0.0/zh-cn'].additionalTerms.should.have.members([]);
 ```
 
 Please refer to the [JavaScript API](../reference/api/ref-concerto-js-api) for the `concerto-vocabulary` module for detailed API guidance.

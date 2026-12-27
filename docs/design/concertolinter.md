@@ -24,7 +24,7 @@ The `lintModel` function accepts your model in two formats.
 import { lintModel } from "@accordproject/concerto-linter";
 
 const model = `
-namespace org.example
+namespace org.example@1.0.0
 
 asset MyProduct {
   o String productId
@@ -43,7 +43,7 @@ import { ModelManager } from "@accordproject/concerto-core";
 
 const modelManager = new ModelManager();
 const ctoString = `
-namespace org.example
+namespace org.example@1.0.0
 asset MyProduct {
  o String productId
 }`;
